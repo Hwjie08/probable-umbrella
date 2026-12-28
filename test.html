@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我是你的什么呢？</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd6e8, #ffe9d6);
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 32px 24px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(255, 105, 150, 0.22);
+      max-width: 420px;
+      width: 90%;
+    }
+
+    h1 {
+      color: #e84a7f;
+      font-size: 28px;
+      margin-bottom: 24px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      margin: 8px;
+      font-size: 17px;
+      cursor: pointer;
+      color: white;
+      background: #ff6b9d;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    button:hover {
+      background: #ff4f8b;
+      transform: scale(1.05);
+    }
+
+    #result {
+      margin-top: 24px;
+      color: #555;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    video {
+      width: 100%;
+      margin-top: 16px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>我是你的什么呢？</h1>
+
+    <button onclick="choose('yes')">小狗</button>
+    <button onclick="choose('no')">陌生人</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function choose(answer) {
+      const result = document.getElementById("result");
+
+      if (answer === "yes") {
+        result.innerHTML = `
+          <p>我喜欢你 ❤️</p>
+          <video controls autoplay muted playsinline>
+            <source src="小狗.mp4" type="video/mp4">
+          </video>
+        `;
+      } else {
+        result.innerHTML = `
+          <p>可惜哦，你失去了一个惊喜😭😭</p>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
